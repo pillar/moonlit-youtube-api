@@ -1,14 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="google-site-verification" content="mBQpjsgPZYBBohm_D2_X9rIaWbfu0WRUMue6yyUnQ98" /><title>Moonlit Uploader</title></head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="mBQpjsgPZYBBohm_D2_X9rIaWbfu0WRUMue6yyUnQ98" />
+<title>Moonlit Uploader</title>
+<style>
+  :root{
+    --bg:#0a0614; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.12);
+    --text:#f3efff; --muted:#b9aed6; --violet:#a855f7; --pink:#ec4899;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(720px 480px at 85% -10%, rgba(236,72,153,.28), transparent 60%),
+      radial-gradient(820px 560px at 8% 110%, rgba(168,85,247,.30), transparent 60%),
+      var(--bg);
+    color:var(--text); min-height:100vh; display:flex; align-items:center; justify-content:center;
+    padding:48px 20px;
+  }
+  .wrap{max-width:680px; width:100%; text-align:center}
+  .moon{width:92px;height:92px;margin:0 auto 22px;filter:drop-shadow(0 6px 28px rgba(192,108,255,.55))}
+  h1{
+    font-size:44px; font-weight:700; letter-spacing:.4px; line-height:1.15;
+    background:linear-gradient(92deg,#e9d5ff 0%,#f0abfc 45%,#f9a8d4 100%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .tagline{margin-top:10px; color:var(--muted); font-size:15px; letter-spacing:2.5px; text-transform:uppercase}
+  .card{
+    margin-top:34px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+    padding:30px 32px; text-align:left; backdrop-filter:blur(6px);
+    box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  .card p{font-size:16.5px; line-height:1.75; color:#e7e1f7}
+  .card p + p{margin-top:14px}
+  .card strong{color:#fff}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px}
+  .chip{
+    font-size:13px; color:#eadcff; border:1px solid var(--line); border-radius:999px;
+    padding:6px 13px; background:rgba(168,85,247,.12);
+  }
+  .links{margin-top:30px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+  .btn{
+    display:inline-block; padding:12px 24px; border-radius:999px; font-size:15px; font-weight:600;
+    text-decoration:none; color:#fff; background:linear-gradient(92deg,var(--violet),var(--pink));
+    box-shadow:0 10px 26px rgba(192,108,255,.35);
+  }
+  .btn.ghost{background:transparent; border:1px solid var(--line); color:var(--text); box-shadow:none}
+  footer{margin-top:34px; color:#8d81ad; font-size:13px; line-height:1.7}
+  @media (max-width:560px){ h1{font-size:34px} .card{padding:24px 22px} }
+</style>
+</head>
 <body>
-<h1>Moonlit Uploader</h1>
-<p>Moonlit Uploader is a personal, single-user tool used by the owner of the
-<strong>Moonlit Micro Drama</strong> YouTube channel to manage that channel through the
-YouTube Data API and YouTube Analytics API: uploading videos, organizing playlists,
-posting channel comments, and reading performance analytics.</p>
-<p>The tool is not offered to the public and is used only with the channel owner's own
-Google account.</p>
-<p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></p>
+  <main class="wrap">
+    <svg class="moon" viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#c084fc"/>
+          <stop offset=".55" stop-color="#e879f9"/>
+          <stop offset="1" stop-color="#f472b6"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#g)" d="M63.6 6.5a44 44 0 1 0 29.9 55.1A35.5 35.5 0 0 1 63.6 6.5z"/>
+      <circle cx="71" cy="24" r="3.2" fill="#fbcfe8"/>
+      <circle cx="82" cy="40" r="2.2" fill="#f5d0fe"/>
+    </svg>
+    <h1>Moonlit Uploader</h1>
+    <div class="tagline">For Moonlit Micro Drama</div>
+
+    <section class="card">
+      <p>Moonlit Uploader is a personal, single-user tool used by the owner of the
+      <strong>Moonlit Micro Drama</strong> YouTube channel to manage that channel through the
+      YouTube Data API and YouTube Analytics API: uploading videos, organizing playlists,
+      posting channel comments, and reading performance analytics.</p>
+      <p>The tool is not offered to the public and is used only with the channel owner's own
+      Google account.</p>
+      <div class="chips">
+        <span class="chip">Video uploads</span>
+        <span class="chip">Playlists</span>
+        <span class="chip">Channel comments</span>
+        <span class="chip">Analytics</span>
+      </div>
+    </section>
+
+    <nav class="links">
+      <a class="btn" href="privacy.html">Privacy Policy</a>
+      <a class="btn ghost" href="terms.html">Terms of Service</a>
+    </nav>
+
+    <footer>© 2026 Moonlit Micro Drama · A private tool for the channel owner</footer>
+  </main>
 </body>
 </html>
